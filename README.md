@@ -4,9 +4,9 @@
 
 A native macOS to-do app that lives in the MacBook notch, inspired by the iPhone's Dynamic Island.
 
-[![Animated demo: opening the notch, adding a task, switching themes and the pill on an external display](docs/demo.gif)](docs/demo.mp4)
+![Animated demo: opening the notch, adding a task, switching themes and the pill on an external display](docs/demo.gif)
 
-**[Watch the full video with sound](docs/demo.mp4)** (34 seconds, animated demo)
+*Animated demo.* [Download the video with sound](https://github.com/Eng-Kandil/NotchTodo/raw/main/docs/demo.mp4) (34 seconds, 5.6 MB)
 
 ![The open panel in the Classic, Aurora, Paper and Terminal themes](docs/themes.png)
 
