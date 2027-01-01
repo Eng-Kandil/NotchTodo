@@ -3,12 +3,16 @@ import AppKit
 /// Makes sure only one copy of the app runs. Two copies would each keep their own list
 /// and overwrite each other's saved tasks.
 ///
+/// Debug builds are a separate app, "NotchTodo Dev", with its own tasks. They still take
+/// turns with the installed app, because both draw in the same place.
+///
 /// The newest copy wins: it announces itself, and older ones quit. A sandboxed app isn't
 /// allowed to close other apps, but it can broadcast a message that they act on.
 final class SingleCopy {
-    private let bundleID = Bundle.main.bundleIdentifier ?? "NotchTodo"
+    private static let installedID = "local.notchtodo.app"
+    private let bundleIDs = [installedID, "\(installedID).dev"]
     private let startedAt = Date.now.timeIntervalSince1970
-    private var messageName: Notification.Name { .init("\(bundleID).newCopyStarted") }
+    private var messageName: Notification.Name { .init("\(Self.installedID).newCopyStarted") }
     private var center: DistributedNotificationCenter { .default() }
 
     /// Returns true once this is the only copy, so it is safe to load the tasks.
@@ -28,7 +32,7 @@ final class SingleCopy {
     }
 
     private var others: [NSRunningApplication] {
-        NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+        bundleIDs.flatMap { NSRunningApplication.runningApplications(withBundleIdentifier: $0) }
             .filter { $0.processIdentifier != getpid() && !$0.isTerminated }
     }
 

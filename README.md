@@ -26,10 +26,12 @@ You need macOS 14 or later and Xcode 26 or later. Liquid Glass needs macOS 26; o
 ```bash
 git clone https://github.com/Eng-Kandil/NotchTodo.git
 cd NotchTodo
-./run.sh Release
+./run.sh install
 ```
 
-Or open `NotchTodo.xcodeproj` in Xcode and press Run.
+This builds the app, puts it in your Applications folder and opens it.
+
+To work on the code, open `NotchTodo.xcodeproj` in Xcode and press Run, or use `./run.sh`. That starts **NotchTodo Dev**, a separate app with its own tasks. Only one of the two runs at a time.
 
 ## How it works
 
@@ -57,8 +59,8 @@ Three decisions worth knowing:
 Debug builds include a self-test that drives the real windows with simulated input. It uses its own files, never your tasks. Don't click or switch apps while it runs (about 30 seconds).
 
 ```bash
-./run.sh Debug
-build/Build/Products/Debug/NotchTodo.app/Contents/MacOS/NotchTodo --selftest
+./run.sh
+"build.noindex/Build/Products/Debug/NotchTodo Dev.app/Contents/MacOS/NotchTodo Dev" --selftest
 ```
 
 ## About

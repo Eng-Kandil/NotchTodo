@@ -45,6 +45,14 @@ final class SelfTest {
             print(island.model.size.height < 530 ? "PASS" : "FAIL", "long list fits:", island.model.size)
             snapshot(island, "long")
         }
+        // The real "Open at login" switch, on and off again. Skipped if you turned it on.
+        let login = LoginItem()
+        if !login.isOn {
+            login.set(true)
+            let worked = login.isOn && login.errorMessage == nil
+            login.set(false)
+            print(worked && !login.isOn ? "PASS" : "FAIL", "open at login switches on and off", login.errorMessage ?? "")
+        }
         // A damaged file must be kept, not overwritten.
         let bad = folder.appending(path: "selftest-\(getpid())/bad/tasks.json")
         try? FileManager.default.createDirectory(at: bad.deletingLastPathComponent(), withIntermediateDirectories: true)
