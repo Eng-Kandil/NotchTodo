@@ -23,9 +23,19 @@ A native macOS to-do app that lives in the MacBook notch, inspired by the iPhone
 
 There's no Dock icon. Quit, themes and "Open at login" are at the bottom of the panel.
 
-## Run it
+## Download
 
-You need macOS 14 or later and Xcode 26 or later. Liquid Glass needs macOS 26; older versions use a similar blur. So far it has only been tested on macOS 27.3.
+**[Download NotchTodo](https://github.com/Eng-Kandil/NotchTodo/releases/latest/download/NotchTodo.zip)** for macOS 14 or later (Apple silicon and Intel).
+
+1. Unzip it and drag **NotchTodo** into your Applications folder.
+2. Open it. macOS blocks it the first time, because the app isn't notarized by Apple.
+3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
+
+If you'd rather not run an app that Apple hasn't checked, you can read the code and build it yourself.
+
+## Build it yourself
+
+You need Xcode 26 or later. Liquid Glass needs macOS 26; older versions use a similar blur. So far it has only been tested on macOS 27.3.
 
 ```bash
 git clone https://github.com/Eng-Kandil/NotchTodo.git
